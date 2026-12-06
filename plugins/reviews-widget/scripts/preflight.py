@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that everything the widget-builder skill (reviews-widget plugin) needs is in place, before any building starts.
+"""Check that everything the loox-widget-builder skill (reviews-widget plugin) needs is in place, before any building starts.
 
 Prints one JSON line: {"ok": bool, "docs": path, "ego": path|null, "ego_note": str|null, "password_dir": path|null,
 "problems": [plain-English lines]}. password_dir is a folder only the person can open, for the storefront password file.
@@ -81,9 +81,9 @@ def main() -> int:
         problems.append(f"Python is {sys.version.split()[0]}. The tools need 3.9 or newer.")
     missing = [p for p in NEEDED_PAGES if not (DOCS / p).exists()]
     if missing:
-        problems.append(f"The widget docs are missing pages ({', '.join(missing)}). Update the plugin: /plugin marketplace update loox-widget-builder")
+        problems.append(f"The widget docs are missing pages ({', '.join(missing)}). Update the plugin: /plugin marketplace update loox-reviews-widget")
     if not (HERE / "install.py").exists():
-        problems.append("The installer is missing. Update the plugin: /plugin marketplace update loox-widget-builder")
+        problems.append("The installer is missing. Update the plugin: /plugin marketplace update loox-reviews-widget")
     ego, ego_note = ego_path(), None
     if not ego:
         ego_note = "ego lite isn't installed. That's fine: the preview can be done by hand or in your own browser."

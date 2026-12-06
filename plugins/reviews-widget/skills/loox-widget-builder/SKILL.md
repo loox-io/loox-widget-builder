@@ -1,20 +1,20 @@
 ---
-name: widget-builder
+name: loox-widget-builder
 description: >-
-  Design and build a Loox reviews widget for a Shopify store, from a request or a picture, and
-  preview it live on a hidden page of that store. Use when the user types /widget-builder or asks for a reviews
+  Loox Widget Builder. Design and build a Loox reviews widget for a Shopify store, from a request or a picture, and
+  preview it live on a hidden page of that store. Use when the user types /loox-widget-builder or asks for a reviews
   widget ("build me a reviews widget", "make my reviews look like this" with a picture, "a carousel of photo
   reviews", "a bento grid of reviews", "a widget in the Loox look"). Proposes versions and lets the person
   pick, builds the chosen one from the Loox widget docs, installs it on a hidden page, hands over the code,
   and ends with a short report on where it got stuck.
-version: 1.12.2
+version: 1.13.0
 ---
 
 # Loox Widget Builder
 
 Builds a Loox Reviews Widget 2.0 widget with the person and previews it live on a hidden page of their store. What matters: the widget is true to what Loox can show, it looks good on a phone, and the report at the end says honestly where the docs fell short.
 
-Everything this skill needs ships in this skill's folder, the one this file is in. `<skill>` in the commands below is that folder's full path:
+Everything this skill needs ships in the plugin (`${CLAUDE_PLUGIN_ROOT}`):
 
 - `references/docs/` the Widget 2.0 docs, 32 pages. Start at `index.md`.
 - `references/known-limits.md` what the docs don't say yet, plus the build checklist.
@@ -31,7 +31,7 @@ Everything this skill needs ships in this skill's folder, the one this file is i
 Open with the skill's name and version from the frontmatter ("Loox Widget Builder v<version>") and three lines on what happens: you describe the widget and pick one of a few versions, you see it with your store's real reviews on a page on this computer until you like it, then you get it on a hidden page of your store or as code to paste.
 
 ```
-python3 "<skill>/scripts/preflight.py"
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/preflight.py"
 ```
 
 No `python3` (Windows): use `python`. Ask about delivery in step 7, not now. If `ok` is false, show the `problems` lines as they are and stop. A missing ego lite is never in `problems`. Remember whether preflight found ego lite (`ego` is a path) for steps 2 and 7.
@@ -40,13 +40,14 @@ No `python3` (Windows): use `python`. Ask about delivery in step 7, not now. If 
 
 - **What they want**, in their words. Keep their wording for the report.
 - **Pictures**, if they have them. Any number, any common format. Read every one.
-- **The store.** Always ask, as an open question in plain text, with no options and no suggestion. Never offer or suggest a store yourself, from any other context: the person names their own. A handle, a domain or a product page link all work. Ask for the storefront password only if the store has one. Save it with your file tool as `pw` in preflight's `password_dir`, never type it in a command, and delete it when the build ends. The person needs admin access to that store, through their own login, with the Shopify admin in English (the installer reads its button names).
-- **The product page to preview on.** Ask for a product with plenty of published reviews and photos, or take it from a product link. Never let the installer pick: it takes the store's first product, which may have one review or none, and then the preview shows nothing useful.
+- **The store.** Always ask, as an open question in plain text, with no options and no suggestion. Never offer or suggest a store yourself, from any other context: the person names their own. A handle, a domain or a product page link all work. Use that store for the whole build and never ask for it again. If a Shopify tool in this session holds several stores, switch it to the named store once, say which one, and stay on it. Ask for the storefront password only if the store has one. Save it with your file tool as `pw` in preflight's `password_dir`, never type it in a command, and delete it when the build ends. The person needs admin access to that store, through their own login, with the Shopify admin in English (the installer reads its button names).
+- **Where the widget goes.** Ask in the ask-user tool: a product page (Recommended), the all-reviews page, the home page, or another page. It works on any of them. Take it from a link when they gave one.
+- **A product to preview with.** Ask for a product with plenty of published reviews and photos, or take it from a product link. Never let the installer pick: it takes the store's first product, which may have one review or none. For a page that isn't a product page, the product is only for the local preview: say so.
 
 Then read which parts the store's own Loox settings switch off, before you propose anything:
 
 ```
-python3 "<skill>/scripts/local_preview.py" --store <store> --product <handle> --settings-only --out /tmp/loox-widget-build/<name>/local [--password-file <file>]
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/local_preview.py" --store <store> --product <handle> --settings-only --out /tmp/loox-widget-build/<name>/local [--password-file <file>]
 ```
 
 `hidden_by_settings` lists each setting that hides a part (for example the write-a-review button). A widget can't turn a part back on: only the merchant's setting can. Keep the list for step 4. `app_embed` false: stop and ask the person to turn on Online Store > Customize > App embeds > Loox first.
@@ -56,7 +57,7 @@ Then read the store's look.
 **When preflight found ego lite:**
 
 ```
-python3 "<skill>/scripts/store_look.py" --store <store> [--password-file <file>]
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/store_look.py" --store <store> [--password-file <file>]
 ```
 
 It returns the page, heading and button styles and the theme's CSS variables. Save its JSON line as `look.json` for step 6. Use these for the widget's colors, fonts and corners. It closes its browser space when it's done. `needs_password` means ask for the storefront password.
@@ -97,7 +98,7 @@ Ask for a yes on any substitute you offered. If they say "you choose", build the
 Then put it on a local page with the store's real reviews written in. Design rounds happen here, not on the store:
 
 ```
-python3 "<skill>/scripts/local_preview.py" --store <store> --product <handle> \
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/local_preview.py" --store <store> --product <handle> \
   --code /tmp/loox-widget-build/<name>/widget.liquid --out /tmp/loox-widget-build/<name>/local [--password-file <file>]
 ```
 
@@ -141,7 +142,7 @@ Recommend "Install it for me" when you can offer it, otherwise "Give me the code
 **Install it for me** with ego lite is right below; with another browser it's under "Install with another browser". **Give me the code and steps** is under "Code and steps" at the end of this step.
 
 ```
-python3 "<skill>/scripts/install.py" --store <store> --code /tmp/loox-widget-build/<name>/widget.liquid \
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/install.py" --store <store> --code /tmp/loox-widget-build/<name>/widget.liquid \
   --name <name> --product <handle> [--password-file <file>] [--space <space>]
 ```
 
@@ -192,7 +193,7 @@ No ego lite, but a browser tool is connected: do the install yourself, in the pe
 Prepare the code with no browser:
 
 ```
-python3 "<skill>/scripts/install.py" --store <store> --code /tmp/loox-widget-build/<name>/widget.liquid \
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/install.py" --store <store> --code /tmp/loox-widget-build/<name>/widget.liquid \
   --name <name> --product <handle> --prepare-only
 ```
 
@@ -214,7 +215,7 @@ A fix round here is new code for the same box: they replace the code in the Cust
 Your phone check runs at phone width on a computer. It can't catch what only shows on a real phone: iPhone Safari, touch, swipes. So before you call it done, the person checks the hidden page on their own phone, on both delivery paths:
 
 ```
-python3 "<skill>/scripts/phone_qr.py" --url <link or preview_url> --out /tmp/loox-widget-build/<name> [--has-password]
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/phone_qr.py" --url <link or preview_url> --out /tmp/loox-widget-build/<name> [--has-password]
 ```
 
 It writes a page with a QR code of the link. Open `page` for them (the `open` command it prints works on a Mac) and say in one line: "Scan the code with your phone camera, swipe and tap a few cards, then tell me 'looks good' or send a screenshot." Paste `url` too, in case the page doesn't open.

@@ -80,6 +80,21 @@ Tested in Custom Liquid boxes on a live store. Values that were section settings
 
 With the reviews slot left empty, the widget loads the reviews itself after the page loads. `reviews-to-display="product_store_reviews"` (or `store_reviews_only`) on `<loox-reviews-widget>` sets which reviews show.
 
+## Other pages
+
+On a page with no product (the all-reviews page, the home page), the widget shows the store's reviews: `surface="aggregate"`, with no `product-id`, `average-rating` or `review-count`, and no `{%- if product -%}` guard.
+
+```liquid
+<div class="lxr-box page-width">
+  <loox-reviews-widget widget-id="plugin-AGENT-RANDOM" surface="aggregate" reviews-limit="20" only-photos="false">
+    <script type="application/json" slot="reviews"></script>
+    <!-- COMPOSITION goes here -->
+  </loox-reviews-widget>
+</div>
+```
+
+The header fills its numbers once the reviews load. `reviews-limit` falls back to 20 here, and `lxrw-empty-state` draws nothing, so design your own "No reviews yet" line. The local preview shows the preview product's reviews; check the real order on the store.
+
 ## Rules for the section
 
 - Each widget has its own `widget-id` (`plugin-<agent>-<random>`, lowercase): Loox will fetch each widget's reviews by it.
