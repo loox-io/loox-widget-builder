@@ -45,7 +45,15 @@ Set by Loox: how reviews load, sort and filter, labels, accessibility, and how s
 
 ## Install
 
-Every step here runs in a terminal, so your assistant can do the install for you. Ask it to install the skill from this README.
+Your assistant can do the install for you. Ask it to install the skill from this README.
+
+**Claude app (web and desktop)**
+
+1. Open a new chat and paste: `Install the Loox Widget Builder plugin from https://github.com/loox-io/loox-widget-builder`
+2. When Claude shows a **Save plugin** button, click it.
+3. Open a **new chat**. A skill only loads in a chat started after you install it. In your skills list it's called `loox-widget-builder`.
+
+If the skill isn't in the new chat, ask Claude there to install it again from the same link, and save it again.
 
 **Claude Code**
 
@@ -58,7 +66,7 @@ Or type the same two inside Claude Code: `/plugin marketplace add loox-io/loox-w
 
 **Codex, Cursor, Antigravity and other assistants**
 
-The skill is also in this repo as one plain folder: [`skills/widget-builder`](skills/widget-builder). Copy that folder to where your assistant keeps its skills.
+The skill is also in this repo as one plain folder: [`skills/loox-widget-builder`](skills/loox-widget-builder). Copy that folder to where your assistant keeps its skills.
 
 | Assistant | Skills folder |
 | --- | --- |
@@ -71,7 +79,7 @@ Mac and Linux, for Codex. For another assistant, use its folder from the table:
 ```
 git clone https://github.com/loox-io/loox-widget-builder
 mkdir -p ~/.codex/skills
-cp -R loox-widget-builder/skills/widget-builder ~/.codex/skills/
+cp -R loox-widget-builder/skills/loox-widget-builder ~/.codex/skills/
 ```
 
 Windows (PowerShell), for Codex:
@@ -79,7 +87,7 @@ Windows (PowerShell), for Codex:
 ```
 git clone https://github.com/loox-io/loox-widget-builder
 New-Item -ItemType Directory -Force "$HOME\.codex\skills" | Out-Null
-Copy-Item -Recurse -Force "loox-widget-builder\skills\widget-builder" "$HOME\.codex\skills\"
+Copy-Item -Recurse -Force "loox-widget-builder\skills\loox-widget-builder" "$HOME\.codex\skills\"
 ```
 
 Start a new session, then ask: "build me a reviews widget". Needs Git, and Python 3.9 or newer.
@@ -89,12 +97,12 @@ Start a new session, then ask: "build me a reviews widget". Needs Git, and Pytho
 Type:
 
 ```
-/widget-builder a 3D carousel of photo reviews that turns as shoppers swipe, in my store's colors
+/loox-widget-builder a 3D carousel of photo reviews that turns as shoppers swipe, in my store's colors
 ```
 
-Best results come when you add a screenshot or a link to a widget you like. Then type `/widget-builder make my reviews look like this`. Next:
+Best results come when you add a screenshot or a link to a widget you like. Then type `/loox-widget-builder make my reviews look like this`. Next:
 
-1. Name your store and a product with plenty of reviews.
+1. Name your store, where the widget goes (a product page, your all-reviews page, the home page) and a product with plenty of reviews.
 2. Pick one of the design directions it suggests.
 3. Preview what it looks like with your real reviews on an external page. Ask for changes until it's right.
 4. Put it on a hidden page of your store, or take the code to paste.
@@ -119,7 +127,7 @@ Anything that moves stops when a shopper touches it, has a calm version for shop
 
 ## Requirements
 
-- An AI assistant: Claude Code, Codex, Cursor or Antigravity.
+- An AI assistant: the Claude app, Claude Code, Codex, Cursor or Antigravity.
 - A Shopify store with Loox, and admin access using your own login.
 - The Loox app embed turned on: Online Store > Customize > App embeds > Loox.
 - For the hidden page: your Shopify admin in English.
@@ -146,7 +154,7 @@ Anything that moves stops when a shopper touches it, has a calm version for shop
 
 - [Loox widget docs](plugins/reviews-widget/references/docs/index.md): every part, layout and recipe the assistant builds from.
 - [What the Loox widget can't do yet](plugins/reviews-widget/references/docs/not-possible.md).
-- [Changelog](plugins/reviews-widget/skills/widget-builder/CHANGELOG.md)
+- [Changelog](plugins/reviews-widget/skills/loox-widget-builder/CHANGELOG.md)
 - Questions, or a widget that didn't come out right: support@loox.io
 
 Made by Loox.

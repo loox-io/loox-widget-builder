@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that everything the widget-builder skill  needs is in place, before any building starts.
+"""Check that everything the loox-widget-builder skill  needs is in place, before any building starts.
 
 Prints one JSON line: {"ok": bool, "docs": path, "ego": path|null, "ego_note": str|null, "password_dir": path|null,
 "problems": [plain-English lines]}. password_dir is a folder only the person can open, for the storefront password file.

@@ -1,21 +1,21 @@
 # Loox Widget Builder
 
 Build a Loox reviews widget for your Shopify store with your AI assistant: describe it or paste a
-picture, pick one of a few versions, see it with your store's real reviews, and get the code. Version 1.12.2.
+picture, pick one of a few versions, see it with your store's real reviews, and get the code. Version 1.13.0.
 
 ## Install
 
-Put the `widget-builder` folder where your assistant keeps its skills. Make the `skills` folder if it isn't
+Put the `loox-widget-builder` folder where your assistant keeps its skills. Make the `skills` folder if it isn't
 there yet.
 
 | Assistant | Put the folder here |
 |---|---|
-| Claude Code | `~/.claude/skills/widget-builder/` |
-| Codex | `~/.codex/skills/widget-builder/` |
-| Cursor | `~/.cursor/skills/widget-builder/` |
-| Antigravity | `~/.gemini/antigravity/skills/widget-builder/` |
+| Claude Code | `~/.claude/skills/loox-widget-builder/` |
+| Codex | `~/.codex/skills/loox-widget-builder/` |
+| Cursor | `~/.cursor/skills/loox-widget-builder/` |
+| Antigravity | `~/.gemini/antigravity/skills/loox-widget-builder/` |
 
-Start a new session, then ask: "build me a reviews widget" (or type `/widget-builder` where the assistant has
+Start a new session, then ask: "build me a reviews widget" (or type `/loox-widget-builder` where the assistant has
 slash commands). Needs Python 3.9 or newer.
 
 ## Privacy: what the skill reads, keeps and sends

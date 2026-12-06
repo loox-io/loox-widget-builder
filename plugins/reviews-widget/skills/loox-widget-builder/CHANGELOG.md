@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.13.0
+
+- Install steps for the Claude app (web and desktop).
+- The skill is now called `loox-widget-builder`, so searching your skills for "Loox" finds it. Type `/loox-widget-builder`.
+- It asks where the widget goes: a product page, your all-reviews page, the home page or another page.
+- It asks for your store once and keeps it for the whole build.
+
 ## v1.12.2
 
 - "Install it for me" is stricter about where it adds the widget. It only adds the section inside the hidden page's own area. If it can't tell where that area ends, it stops, adds nothing, and gives you the code and the paste steps.
