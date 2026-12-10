@@ -17,7 +17,7 @@ Kind: control. Goes inside: `<loox-reviews-widget>`, above `<lxrw-reviews-list>`
 
 ## When it shows
 
-Only when the store has store reviews turned on in Loox (block setting "Reviews to display" and the store reviews tab). Otherwise it shows nothing and takes no space, so a layout needs no room set aside for it. Tested: on a store with store reviews off it renders nothing and the list shows the product's reviews.
+Only when the store has store reviews turned on in Loox (block setting "Reviews to display" and the store reviews tab). Otherwise it shows nothing and takes no space, so a layout needs no room set aside for it.
 
 ## Style
 

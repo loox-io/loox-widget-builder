@@ -69,7 +69,7 @@ Uses: `lxrw-reviews-list` with a scrolling container. Cards hold the three requi
 - The buttons sit outside the template, inside `lxrw-reviews-list`. Inside a card they would be a button inside a button.
 - Card width is set on `lxrw-review-card` (the Loox box), not on `.lxr-car__card`.
 - Square photos keep the cards the same height. Set the shape as in components/review-media.md: the frame rule alone clips the names in a flex card.
-- The script only scrolls the row, and marks each carousel it set up (`data-ready`) so two carousels on one page do not bind twice. A script can read each card's review data (concepts.md, "What a script can read") but cannot change it.
+- The script only scrolls the row, and marks each carousel it set up (`data-ready`) so two carousels on one page do not bind twice.
 
 ## What can vary
 
@@ -80,4 +80,4 @@ Uses: `lxrw-reviews-list` with a scrolling container. Cards hold the three requi
 ## Can't do
 
 - Auto-play that loads more reviews. The row holds the reviews of the current page (up to the block's review limit).
-- Showing the same review twice. A loop that looks endless still works: move the card that leaves one edge to the other end, or glide back to the start (known-limits.md, "Loox draws each review once").
+- Showing the same review twice (known-limits.md, "Loox draws each review once").

@@ -1,6 +1,6 @@
 # Design rules: the Loox look
 
-Taken from Loox's own widgets (Dynamic Carousel, Video Slider, review form), and tested on a live store. The store's colors and fonts still apply. The class names below are short for reading; in a real widget they carry the widget's own prefix (build.md, "Class names"). `.lx`, `.cards`, `.track`, `.quote` and `.stars` are the merchant's own wrappers; `.quote` wraps `lxrw-review-content` and `.stars` wraps `lxrw-review-rating`.
+The store's colors and fonts still apply. The class names below are short for reading; in a real widget they carry the widget's own prefix (build.md, "Class names"). `.lx`, `.cards`, `.track`, `.quote` and `.stars` are the merchant's own wrappers; `.quote` wraps `lxrw-review-content` and `.stars` wraps `lxrw-review-rating`.
 
 ## The Loox look
 
@@ -16,7 +16,7 @@ Two families, both from Loox's own code. A request names or shows one; otherwise
 | Columns | 2 from a 320px widget, more as it grows | Carousel: 86% card with the next one peeking |
 
 1. **One accent color.** The store's brand color drives the panel tint (8 to 12% on white), the quote mark, the active dot and the background of reviews without a photo. Stars keep their own color (`--loox-lxrw-u-stars-color`, Loox default orange #FF8D00).
-2. **The store's font.** Review text inherits the store font when no `font-family` is set on it.
+2. **The widget's font.** The merchant's Loox font, or the store's (style.md).
 3. **A 4px spacing grid:** 4, 8, 12, 16, 24, 32. Featured text panels: 56px by 40px padding (24px on phones).
 4. **An oversized quote mark** in the accent color, about 54 by 38px, overlapping the panel's top-left corner.
 5. **The verified mark next to every name** (components/review-verified-badge.md).
@@ -92,7 +92,7 @@ Loox motion is quiet: 200ms for hover and fades, 500ms for slides (one swipe mov
 ```css
 .quote { position: relative; padding-top: 32px; }
 .quote::before { content: "\201C"; position: absolute; top: -16px; left: -8px;
-  font: 700 80px/1 Georgia, serif; color: var(--accent); }
+  font: 700 80px/1 var(--lxs-u-font-family, Georgia, serif); color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes lx-quote-in { from { opacity: 0; transform: translateY(8px) scale(.8); } }
   .quote::before { animation: lx-quote-in 500ms cubic-bezier(.16,1,.3,1) 200ms both; }

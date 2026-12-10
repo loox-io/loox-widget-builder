@@ -46,7 +46,8 @@ from preflight import read_password
 from install import LIMIT, liquid_problems, prepare, unknown_tags, unsafe_code
 
 log = logging.getLogger("widget-local-preview")
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+# Our own name: since 2026-12 Shopify answers 429 to a script that calls itself Chrome after the storefront password.
+UA = "loox-widget-preview/1.0"
 SAMPLE_PHOTO = ("data:image/svg+xml;utf8," + urllib.parse.quote(
     '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="100%" height="100%" fill="#c9c4b8"/>'
     '<text x="50%" y="50%" font-family="sans-serif" font-size="36" fill="#555" text-anchor="middle">sample photo</text></svg>'))
@@ -228,6 +229,15 @@ def hidden_by_settings(display: dict) -> list[dict]:
     return out
 
 
+def ai_features(store: dict) -> dict:
+    """Which paid AI features the store has on (components/ai-features.md). Off means off or not on the plan."""
+    d, data = store.get("display") or {}, store.get("data") or {}
+    topics = (data.get("reviewsSmartFiltersData") or {}).get("topicsData") or {}
+    return {"ai_summary": bool((d.get("summary") or {}).get("enabled")), "ai_summary_written": bool(data.get("reviewsSummariesData")),
+            "smart_filters": bool((d.get("smartFilters") or {}).get("enabled")), "topic_chips": len(topics.get("topics") or []),
+            "highlights": bool(d.get("highlightsEnabled"))}
+
+
 def read_store(host: str, product: str, password: str | None, limit: int) -> dict:
     """Read Loox's store details, the store's sort setting and the product's reviews. Three requests."""
     op = opener_for(host, password)
@@ -264,10 +274,30 @@ def read_store(host: str, product: str, password: str | None, limit: int) -> dic
     return {"host": host, "product": product, "product_id": pid, "title": html.unescape(t.group(1)) if t else product,
             "client_id": cid, "root": root, "version": ver, "read_at": datetime.now(timezone.utc).isoformat(),
             "sort": sort, "limit": limit, "notes": notes, "display": settings_from_bundle(js), "data": data,
-            "icons": icons_from_page(page), "parts": parts_from_bundle(js),
+            "icons": icons_from_page(page), "parts": parts_from_bundle(js), "widget_font": font_from_page(page),
             # True when the product page carries Loox's core script. A widget built here loads nothing itself, so
             # with this off it shows nothing on the store.
             "app_embed": bool(CORE_SCRIPT.search(page))}
+
+
+def font_from_page(page_html: str) -> dict | None:
+    """The font the merchant picked in Loox: the app embed writes `LOOX.widgetFont = {family, href}` only when one is picked."""
+    m = re.search(r"LOOX\.widgetFont\s*=\s*(\{.*?\})\s*;?\s*</script>", page_html, re.S)
+    try:
+        font = json.loads(m.group(1)) if m else None
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(font, dict) or not font.get("family") or not str(font.get("href", "")).startswith("https://"):
+        return None
+    return {"family": re.sub(r'["\\;{}<>]', "", str(font["family"])), "href": font["href"]}
+
+
+def font_head(font: dict | None) -> str:
+    """What loox.js adds on the store: the font's stylesheet and `--lxs-u-font-family`, which the widget's root uses."""
+    if not font:
+        return ""
+    return (f'<link rel="stylesheet" href="{html.escape(font["href"], quote=True)}">'
+            f'<style>:root{{--lxs-u-font-family:"{html.escape(font["family"])}", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif}}</style>')
 
 
 def icons_from_page(page_html: str) -> str:
@@ -585,9 +615,9 @@ def render(code: str, store: dict, entries: list[dict], average: float, count: i
     return code, notes
 
 
-def page(body: str, title: str, rtl: bool = False, extra_head: str = "", icons: str = "") -> str:
+def page(body: str, title: str, rtl: bool = False, extra_head: str = "", icons: str = "", font: dict | None = None) -> str:
     return (f'<!doctype html><html lang="{"he" if rtl else "en"}" dir="{"rtl" if rtl else "ltr"}"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{extra_head}'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>{font_head(font)}{extra_head}'
             '<style>body{margin:0;padding:24px 16px;background:#fff;font-family:system-ui,sans-serif}'
             '.lx-local{max-width:1200px;margin:0 auto}</style></head>'
             f'<body>{icons}<div class="lx-local">{body}</div></body></html>')
@@ -715,7 +745,7 @@ def sheet(code: str, store: dict, real: list[dict], average: float, count: int, 
         body, n = render(code, store, revs, avg, opt.get("count", len(revs)), opt.get("only_photos"))
         out_notes += n
         doc = html.escape(page(body, label, extra_head=live_head(answer_for([to_api(r) for r in revs])) + loader_head(store),
-                               icons=store.get("icons", "")), quote=True)
+                               icons=store.get("icons", ""), font=store.get("widget_font")), quote=True)
         info = notes.get(key) or {}
         status = info.get("status") if info.get("status") in PILLS else "unchecked"
         counts[status] = counts.get(status, 0) + 1
@@ -787,7 +817,7 @@ def main() -> int:
             cache.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf-8")
             print(json.dumps({"status": "ready", "hidden_by_settings": hidden_by_settings(store.get("display") or {}),
                               "reviews": len(store["data"].get("reviews", [])), "sort": store["sort"],
-                              "app_embed": store["app_embed"]}))
+                              "app_embed": store["app_embed"], "ai_features": ai_features(store)}))
             return 0
         code = a.code.read_text(encoding="utf-8")
         bad = liquid_problems(code)
@@ -801,7 +831,7 @@ def main() -> int:
             return 1
         limit = max(1, min(a.limit, 50))
         store = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() and not a.refresh else None
-        if not store or (store.get("host"), store.get("product"), store.get("limit")) != (host, product, limit) or "display" not in store or "icons" not in store or "parts" not in store or "app_embed" not in store:
+        if not store or (store.get("host"), store.get("product"), store.get("limit")) != (host, product, limit) or "display" not in store or "icons" not in store or "parts" not in store or "app_embed" not in store or "widget_font" not in store:
             store = read_store(host, product, a.password, limit)
             cache.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf-8")
         data = full_links(store["data"])  # here, not at the read, so a store-data.json from an older run works too
@@ -812,7 +842,9 @@ def main() -> int:
         notes += store.get("notes", [])
         notes += unsafe_code(code)
         (a.out / "index.html").write_text(page(body, f"Local preview: {store['title']}", extra_head=live_head({**answer_for(data.get("reviews", [])), **data}) + loader_head(store),
-                                               icons=store.get("icons", "")), encoding="utf-8")
+                                               icons=store.get("icons", ""), font=store.get("widget_font")), encoding="utf-8")
+        if not store.get("widget_font"):
+            notes.append("no Loox font picked: the store shows its theme font, this page a system font. Check fonts on the hidden page")
         if not store.get("icons"):
             notes.append("WARNING: no rating icons on the product page, so stars draw blank here. Check them on the hidden page")
         port = free_port()
@@ -823,7 +855,7 @@ def main() -> int:
                   "url": f"http://127.0.0.1:{port}/index.html" if port else file_url, "file_url": file_url, "reviews": len(real),
                   "with_photos": sum(1 for r in real if r.get("media")), "total_on_store": count, "sort": store["sort"],
                   "unknown_parts": unknown_tags(code, set(store.get("parts") or [])), "hidden_by_settings": hidden_by_settings(store.get("display") or {}),
-                  "app_embed": store["app_embed"]}
+                  "app_embed": store["app_embed"], "ai_features": ai_features(store)}
         if a.states:
             look = json.loads(a.look.read_text(encoding="utf-8")) if a.look and a.look.exists() else None
             state_notes = json.loads(a.notes.read_text(encoding="utf-8")) if a.notes and a.notes.exists() else None

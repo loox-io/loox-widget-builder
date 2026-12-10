@@ -1,6 +1,6 @@
 # Recipe: spotlight carousel
 
-Loox's signature look, taken from the Loox Dynamic Carousel: each card pairs a big quote panel with a tall photo, the row scrolls sideways, and the next card peeks in. Tested on a live store at desktop and 390px phone width. Start from this code and change the accent, radius and sizes to fit the request; keep the structure.
+Loox's signature look, taken from the Loox Dynamic Carousel: each card pairs a big quote panel with a tall photo, the row scrolls sideways, and the next card peeks in. Start from this code and change the accent, radius and sizes to fit the request; keep the structure.
 
 Fits requests like: a carousel, a slider, testimonials, quotes, "make it look premium", a picture of a carousel or of quote cards next to photos.
 
@@ -53,7 +53,7 @@ Fits requests like: a carousel, a slider, testimonials, quotes, "make it look pr
   .lxr-spot__card { display: grid; grid-template-columns: minmax(0, 384px) minmax(0, 1fr); gap: 8px; height: 424px; }
   .lxr-spot__quote { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 56px 40px; border-radius: var(--lxr-radius);
     background: var(--lxr-tint); min-width: 0; }
-  .lxr-spot__mark { position: absolute; top: -8px; left: 16px; font: 700 96px/1 Georgia, serif; color: var(--lxr-accent); }
+  .lxr-spot__mark { position: absolute; top: -8px; left: 16px; font: 700 96px/1 var(--lxs-u-font-family, Georgia, serif); color: var(--lxr-accent); }
   .lxr-spot__quote lxrw-review-rating::part(stars) { font-size: 24px; }
   .lxr-spot__quote lxrw-review-content { flex: 1; min-height: 0; }
   .lxr-spot__quote lxrw-review-content::part(text) { font-size: 24px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
@@ -101,17 +101,6 @@ Fits requests like: a carousel, a slider, testimonials, quotes, "make it look pr
   });
 </script>
 ```
-
-## Why each piece is there
-
-- **Quote panel + photo in one card.** Desktop: a 384px quote panel beside the photo, 8px apart, 424px tall. Phone (widget under 720px): the photo on top (280px), the quote panel under it, text centered.
-- **The quote is the hero:** store font (no `font-family`), 24px with line height 1.5, max 6 lines; on phones 20px, max 3 lines. Stars 24px (16px on phones). The name sits after the verified mark; no date.
-- **One accent color** drives the panel tint (12% of the accent on white), the quote mark and the empty-photo background. Take it from the store's design.
-- **Round, flat shapes:** 40px corners on the panel and the photo, no borders, no shadows. Depth comes only from shape and size.
-- **The next card peeks in:** cards are 86% of the row (84% on phones), so shoppers see there is more.
-- **Arrows only on wide widgets:** 40px white circles with a soft shadow, hidden under 720px, where swipe is the control.
-- **Calm motion:** cards outside the center fade to 50% and shrink to 94% while scrolling (scroll-driven, only when the shopper allows motion). One swipe moves one card (`scroll-snap`).
-- **The script only scrolls the row** by one card per click and marks each carousel it set up.
 
 ## What can change
 

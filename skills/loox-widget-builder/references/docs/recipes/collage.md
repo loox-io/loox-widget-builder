@@ -1,6 +1,6 @@
 # Recipe: collage
 
-A dark panel with a sideways-scrolling, staggered collage: photo tiles with stars and name, and cream quote cards mixed in between them. Tested on a live store at desktop and 390px phone width. Start from this code and change the colors, radius, title and sizes to fit the request; keep the structure.
+A dark panel with a sideways-scrolling, staggered collage: photo tiles with stars and name, and cream quote cards mixed in between them. Start from this code and change the colors, radius, title and sizes to fit the request; keep the structure.
 
 Fits requests like: a collage, a staggered or masonry wall that scrolls, photo cards mixed with quote cards, a dark section, a picture of tall photo cards in offset columns with a text card among them.
 
@@ -77,13 +77,7 @@ Fits requests like: a collage, a staggered or masonry wall that scrolls, photo c
 
 ## Why each piece is there
 
-- **Two rows that fill column by column** (`grid-auto-flow: column; grid-template-rows: repeat(2, 220px)`), scrolling sideways with `scroll-snap`. Column width 168px on phones, so a third column peeks in; 210px from a 720px widget.
-- **Each card sits in its own `lxrw-review-card-provider`.** Counting cards ("every second column", "every third card") is done on that wrapper: `lxrw-review-card-provider:nth-of-type(…) lxrw-review-card`. A selector like `lxrw-review-card:nth-of-type(3n)` matches nothing.
-- **Stagger:** cards 3 and 4 of every 4 form the lower column and move down 40px.
 - **Quote cards:** every third card hides its photo and shows the stars, up to 5 lines of text, the verified mark and the name, centered on cream. The photo part stays in the template (every card keeps photo, stars and text); it is only hidden on those cards.
-- **Photo tiles** show stars, the verified mark and the name over a fade on the text box; the text is hidden there and a tap opens the full review.
-- **Colors** come from the store: a dark brand color for the panel, a light cream for quote cards and text on the panel.
-- **The text box sits above the photo** (`position: relative; z-index: 1`).
 
 ## What can change
 

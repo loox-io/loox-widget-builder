@@ -1,6 +1,6 @@
 # Recipe: photo tiles
 
-Shopper photos as tiles, with the stars, name, verified mark and one line of text laid over the bottom of the photo. Tested on a live store at desktop and 390px phone width. Start from this code and change the accent, radius, title and column counts to fit the request; keep the structure.
+Shopper photos as tiles, with the stars, name, verified mark and one line of text laid over the bottom of the photo. Start from this code and change the accent, radius, title and column counts to fit the request; keep the structure.
 
 Fits requests like: a photo grid, a gallery, an Instagram or UGC wall, tiles with text on the photo, a picture of a grid of photo cards.
 
@@ -75,12 +75,8 @@ Fits requests like: a photo grid, a gallery, an Instagram or UGC wall, tiles wit
 
 - **One grid cell, two layers.** The tile is a one-cell grid (`grid-template: minmax(0, 1fr) / minmax(0, 1fr)`). The photo and the text box both sit in that cell (`grid-area: 1 / 1`). Without `minmax(0, 1fr)` a tall photo stretches the tile and the text is cut off at the bottom.
 - **Text box above the photo.** `position: relative; z-index: 1` on the text box. The photo part is positioned, so without this the photo paints over the text and the stars and name disappear.
-- **The dark fade belongs to the text box,** not the photo: `rgba(0,0,0,0) 0%, .5 at 48%, .7 at 100%` with 48px of top padding, plus a soft text shadow. The fade grows with the text, so white names stay readable on bright photos.
-- **White text through tokens:** `--loox-lxrw-u-reviewer-name-color`, `--loox-lxrw-u-text-color` and `--loox-lxrw-u-review-verified-badge-color` set to white on the text box, plus `::part(text)` of the verified badge.
+- **The dark fade belongs to the text box,** not the photo, so it grows with the text.
 - **Reviews without a photo** show the accent background with the same white text, so they look intended.
-- **Phone first:** 2 columns at any width, 3 from a 600px widget, 4 from 920px. Columns follow the widget's own width (`@container`), not the screen. 8px gaps on phones.
-- **The card box is reset:** `--loox-lxrw-card-gap: 0px` on the grid, and no shadow, border or background on the card, so the tile is the only shape.
-- **Hover only with a mouse:** the photo zooms 4% and the text opens to 6 lines, inside `(hover: hover) and (pointer: fine)` and the reduced-motion check. Widgets under 600px wide show 2 lines of text, so phone shoppers read more than a snippet; a tap opens the full review.
 
 ## What can change
 

@@ -59,11 +59,9 @@ Writes `<loox-reviews-widget>` with the product's id, rating, count and reviews,
 {% endschema %}
 ```
 
-`reviews-limit` takes 1 to 50. A value outside that range is ignored with no warning and the store's reviews-per-page setting applies (20 by default); `lxrw-load-more` shows the next page.
-
 ## Custom Liquid version
 
-Tested in Custom Liquid boxes on a live store. Values that were section settings are written in.
+Values that were section settings are written in.
 
 ```liquid
 <div class="lxr-box page-width">
@@ -99,7 +97,6 @@ The header fills its numbers once the reviews load. `reviews-limit` falls back t
 
 - Each widget has its own `widget-id` (`plugin-<agent>-<random>`, lowercase): Loox will fetch each widget's reviews by it.
 - CSS selectors start with `.loox-custom-{{ section.id }}`, so two sections on one page do not clash.
-- Tokens are set on a wrapper inside `<loox-reviews-widget>`, as in style.md.
 - A carousel's script stays scoped to this section: `document.querySelectorAll('.loox-custom-{{ section.id }} .carousel')`.
 - The section shows nothing when the page has no product, or the app embed is off.
 - With an empty `loox_feed`, the widget loads the reviews itself after the page loads.

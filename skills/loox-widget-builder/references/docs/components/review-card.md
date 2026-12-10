@@ -70,10 +70,9 @@ Everything inside the box (padding, rows, gaps) comes from the merchant's wrappe
 
 ## Admin settings that affect it
 
-Store colors fill the token defaults. Settings that hide a part (for example the date) hide it in every card.
+Store colors fill the token defaults.
 
 ## Can't do
 
 - Remove the box or change what a click does.
-- A second clickable thing inside the card.
 - Show a different card for one specific review.

@@ -2,7 +2,7 @@
 
 ## Where tokens go
 
-Tokens are CSS variables that start with `--loox-lxrw-u-`. They work when set on an element inside `<loox-reviews-widget>`, such as a wrapper `div`. On the widget element itself, on `body` or on `:root`, the store's own values win. Three variables without `u-` work from any wrapper: `--loox-lxrw-card-gap` (space Loox puts around each card box, default 14px; set `0px` when your own container sets the gap), `--loox-lxrw-card-width` and `--loox-lxrw-media-opacity`.
+Tokens are CSS variables that start with `--loox-lxrw-u-`. They work when set on an element inside `<loox-reviews-widget>`, such as a wrapper `div`. On the widget element itself, on `body` or on `:root`, the store's own values win. Three variables without `u-` work from any wrapper: `--loox-lxrw-card-gap` (components/review-card.md), `--loox-lxrw-card-width` and `--loox-lxrw-media-opacity`.
 
 ```html
 <lxrw-reviews-list>
@@ -47,7 +47,7 @@ A style request gets a value the shopper can see change: if the store's stars ar
 | Card background | `--loox-lxrw-u-review-background-color: #faf7f2;` |
 | Card border | `--loox-lxrw-u-review-border: 1px solid #e5e5e5;` |
 | Text color | `--loox-lxrw-u-text-color: #222;` |
-| Square photos | own card: `lxrw-review-media { display: block; aspect-ratio: 1; min-height: 0; overflow: hidden; }` plus `lxrw-review-media::part(media) { height: 100%; aspect-ratio: auto !important; }` (components/review-media.md: the frame rule alone clips names in a flex card); default widget: `lxrw-review-card-grid-preset::part(media) { aspect-ratio: 1 !important; }` |
+| Square photos | own card: components/review-media.md; default widget: `lxrw-review-card-grid-preset::part(media) { aspect-ratio: 1 !important; }` |
 | Rounder photos | `--loox-lxrw-u-media-radius: 12px;` |
 | Shorter text | `lxrw-review-content::part(text) { -webkit-line-clamp: 4; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }` (default widget: `lxrw-review-card-grid-preset::part(text)`) |
 | Bigger stars | `lxrw-review-rating::part(stars) { font-size: 20px; }` (default widget: `lxrw-review-card-grid-preset::part(stars)`) |
@@ -69,11 +69,13 @@ A style request gets a value the shopper can see change: if the store's stars ar
 | `--loox-lxrw-u-media-radius` | Photo corners | photo |
 | `--loox-lxrw-u-badge-bg`, `--loox-lxrw-u-badge-text-color` | "+N" photo badge | photo |
 | `--loox-lxrw-u-review-verified-badge-color` | Verified mark | verified badge |
-| `--loox-lxrw-u-button-bg`, `--loox-lxrw-u-button-text-color`, `--loox-lxrw-u-button-radius` | Buttons | write button, sort menu, load more |
-| `--loox-lxrw-u-reply-background-color`, `--loox-lxrw-u-reply-text-color` | Store reply | reply |
+| `--loox-lxrw-u-button-bg`, `--loox-lxrw-u-button-text-color`, `--loox-lxrw-u-button-radius`, `--loox-lxrw-u-button-border-color`; hover: `--loox-lxrw-u-button-bg-hover`, `--loox-lxrw-u-button-text-hover-color` | Buttons | write button, sort menu, load more |
+| `--loox-lxrw-u-reply-background-color`, `--loox-lxrw-u-reply-background-hover-color`, `--loox-lxrw-u-reply-text-color` | Store reply | reply |
 | `--loox-lxrw-u-meta-text-color`, `--loox-lxrw-u-product-name-color` | Small grey text, product name | card |
-| `--loox-lxrw-u-dropdown-bg`, `--loox-lxrw-u-dropdown-text-color`, `--loox-lxrw-u-dropdown-selected-color` | Sort menu | header |
+| `--loox-lxrw-u-dropdown-bg`, `--loox-lxrw-u-dropdown-hover-bg`, `--loox-lxrw-u-dropdown-text-color`, `--loox-lxrw-u-dropdown-selected-color` | Sort menu | header |
 | `--loox-lxrw-u-progress-bar-color`, `--loox-lxrw-u-progress-track-color` | Star distribution bars | header |
+| `--loox-lxrw-u-ratings-distribution-bg`, `--loox-lxrw-u-ratings-distribution-text-color` | The breakdown's open panel | standard (minimal) header |
+| `--loox-lxrw-u-product-label-color`, `--loox-lxrw-u-product-quote-color` | Product name and quote | store review cards |
 | `--loox-lxrw-u-tab-text-color`, `--loox-lxrw-u-tab-active-bg`, `--loox-lxrw-u-tab-hover-bg`, `--loox-lxrw-u-tab-count-bg` | Product / store review tabs | tabs |
 | `--loox-lxrw-u-empty-state-text-color` | No-reviews message | empty state |
 
@@ -87,17 +89,17 @@ Each part page lists its hooks. They accept normal CSS: color, font, size, spaci
 
 The widget takes the merchant's store look, laid out the Loox way.
 
-**From the store:** colors, fonts and corner shapes, so stars, text, card background and radius match the store. Theme CSS variables can be used directly, for example `--loox-lxrw-u-text-color: rgb(var(--color-foreground));`, so the widget follows later theme changes. Fonts are set on the merchant's own wrappers inside the card (for example `font-family: var(--font-body-family)`).
+**From the store:** colors, fonts and corner shapes, so stars, text, card background and radius match the store. Theme CSS variables can be used directly, for example `--loox-lxrw-u-text-color: rgb(var(--color-foreground));`, so the widget follows later theme changes. Set no font: the widget shows the merchant's Loox font (Reviews Widget > Style > Font), or the store's. Any other font is `var(--lxs-u-font-family, <theme font>)`, so their pick wins.
 
 **Loox layout rules (clean, with space):**
 - Equal card heights (a choice; Loox's default grid is a masonry of uneven cards): the card box fills its cell (`.cards lxrw-review-card { width: auto; margin: 0; height: 100%; }`), and the card wrapper is a flex column with `height: 100%`.
 - Aligned footers: the middle block takes the free space (`flex: 1`), the footer gets `margin-top: auto`.
 - One photo shape, set as in components/review-media.md, photo first in the card.
-- One spacing scale: 4, 8, 12, 16, 24, 32 px. One gap between cards, one inner padding, padding on the text block and not on the card (so the photo reaches the edges).
+- One spacing scale (design-rules.md). One gap between cards, one inner padding, padding on the text block and not on the card (so the photo reaches the edges).
 - One corner radius, through `--loox-lxrw-u-card-radius`.
 - No fixed heights on cards, text or photos.
 - Even text: clamp long text to about 5 lines.
-- Phones: 2 columns from a 320px-wide widget (`repeat(2, minmax(0, 1fr))`), more columns through `@container (min-width: 600px)` and `(min-width: 920px)`. `minmax(240px, 1fr)`-style formulas give one column on every phone (phone.md).
+- Phones: phone.md.
 
 **Check:** cards in a row have the same height, footers line up, and the layout still reads well for a card with no photo, a one-line review and a very long review.
 
