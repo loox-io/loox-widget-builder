@@ -7,7 +7,7 @@ description: >-
   reviews", "a bento grid of reviews", "a widget in the Loox look"). Proposes versions and lets the person
   pick, builds the chosen one from the Loox widget docs, installs it on a hidden page, hands over the code,
   and ends with a short report on where it got stuck.
-version: 1.13.0
+version: 1.14.0
 ---
 
 # Loox Widget Builder
@@ -16,9 +16,8 @@ Builds a Loox Reviews Widget 2.0 widget with the person and previews it live on 
 
 Everything this skill needs ships in the plugin (`${CLAUDE_PLUGIN_ROOT}`):
 
-- `references/docs/` the Widget 2.0 docs, 32 pages. Start at `index.md`.
+- `references/docs/` the Widget 2.0 docs. Start at `index.md`.
 - `references/known-limits.md` what the docs don't say yet, plus the build checklist.
-- `scripts/` the tools each step runs: `preflight.py`, `store_look.py`, `local_preview.py`, `install.py`, `phone_qr.py`.
 
 **The browser is the person's choice.** Use ego lite only when preflight finds it already there. Never suggest installing it, and never stop because it's missing.
 
@@ -50,7 +49,7 @@ Then read which parts the store's own Loox settings switch off, before you propo
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/local_preview.py" --store <store> --product <handle> --settings-only --out /tmp/loox-widget-build/<name>/local [--password-file <file>]
 ```
 
-`hidden_by_settings` lists each setting that hides a part (for example the write-a-review button). A widget can't turn a part back on: only the merchant's setting can. Keep the list for step 4. `app_embed` false: stop and ask the person to turn on Online Store > Customize > App embeds > Loox first.
+`hidden_by_settings` lists each setting that hides a part (for example the write-a-review button). `ai_features` says which paid AI features are on (ai-features.md). Keep both for step 4. `app_embed` false: stop and ask the person to turn on Online Store > Customize > App embeds > Loox first.
 
 Then read the store's look.
 
@@ -60,7 +59,7 @@ Then read the store's look.
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/store_look.py" --store <store> [--password-file <file>]
 ```
 
-It returns the page, heading and button styles and the theme's CSS variables. Save its JSON line as `look.json` for step 6. Use these for the widget's colors, fonts and corners. It closes its browser space when it's done. `needs_password` means ask for the storefront password.
+It returns the page, heading and button styles and the theme's CSS variables. Save its JSON line as `look.json` for step 6. Use these for colors and corners. Its fonts are only the fallback in `var(--lxs-u-font-family, <theme font>)` (style.md). It closes its browser space when it's done. `needs_password` means ask for the storefront password.
 
 **When it didn't:** if a browser tool is connected to their Chrome, open the storefront with it and read the same things: the `:root` CSS variables, and the colors and fonts of the page, headings and buttons. Otherwise fetch the storefront's home page (a web fetch tool, or `curl -sL`) and read the theme's CSS variables from its `<style>` blocks. If the store has a password or the fetch shows nothing useful, ask for one screenshot of their store's home page and take the colors and fonts from it. Say which way you used in the report.
 
@@ -87,13 +86,12 @@ Ask for a yes on any substitute you offered. If they say "you choose", build the
 
 ## 5. Build on a local page
 
-- Start from the recipe's code and change it to the chosen version. Every card keeps photo, stars and text, with the verified mark next to the name.
+- Start from the recipe's code and change it to the chosen version. Every card keeps photo, stars and text.
 - Write one Custom Liquid file per version to `/tmp/loox-widget-build/<name>/widget.liquid`. Use the Custom Liquid form in `references/docs/outputs/liquid-section.md`: no `{% schema %}`. The code carries no loader: the store's Loox app embed loads the script.
 - **A widget ID, set once.** Give `<loox-reviews-widget>` `widget-id="plugin-<your name>-<random>"`, like `plugin-claude-3f9a1c7e` (random part: `python3 -c "import secrets;print(secrets.token_hex(4))"`). Without it, two widgets on one page can get the same reviews. Make it on the first write, keep it through every round, install and handover, and give each version its own.
-- **Loox's own parts for every state.** Keep Loox's part for each thing a review can carry and only style it: the verified, incentivized and rewarded labels next to the name (`components/review-card.md`), the store reply where the design has room, and `lxrw-empty-state` for a product with no reviews. **No reviews is never skipped:** when the store's settings leave `lxrw-empty-state` blank (the write button is hidden), design your own message and list it under "Overrides". The merchant's Loox settings then decide what they say and whether they show: no-reviews text and link, write button, labels, icons, language. If the person asks for something else (their own stars, for example), build it and list it under "Overrides" in the report.
+- **Loox's own parts for every state.** Keep Loox's part for each thing a review can carry and only style it: the verified, incentivized and rewarded labels next to the name (`components/review-card.md`), the store reply where the design has room, and `lxrw-empty-state` for a product with no reviews. **No reviews is never skipped:** when the store's settings leave `lxrw-empty-state` blank (the write button is hidden), design your own message and list it under "Overrides". If the person asks for something else (their own stars, for example), build it and list it under "Overrides" in the report.
 - **Never make up content.** No numbers, quotes, names or stats from a picture. A part that doesn't exist stays out and goes in the "left out" list.
-- Anything that moves or can be dragged gets the four shopper basics from `known-limits.md` ("Shopper basics"): stops when touched or hovered, a calm version for shoppers who turn motion off, a drag never opens a review, no gaps with few reviews. Always, without asking.
-- Go through the checklist at the end of `known-limits.md`.
+- Anything that moves or can be dragged gets the four shopper basics from `known-limits.md`, always, without asking.
 
 Then put it on a local page with the store's real reviews written in. Design rounds happen here, not on the store:
 
@@ -117,7 +115,7 @@ Fix every name in `unknown_parts` as in step 7. Mention `notes` that start with 
 
 **Check before you show.** Screenshot `url` at 1280px and 390px wide, with ego lite or a browser tool on their Chrome. Go through the checklist at the end of `known-limits.md`, fix what's off, and screenshot again. Then open `url` in their own browser (`open <url>` on a Mac) so they try the real widget, show both screenshots, and add one line per doubt that's left. With no browser tool, ask them to open `url` and send a screenshot.
 
-The local page shows the real widget with the store's settings, reviews, names, verified marks and header. It can't show the "be the first" message, and load more stops at the 50 reviews it read. Those get checked on the hidden page in step 7.
+The local page can't show the "be the first" message, and load more stops at 50 reviews: step 7 checks those.
 
 A fix round reruns the same command (same `--out`, so no new store read).
 
@@ -163,13 +161,13 @@ It makes a new product template (shoppers never see it, it opens only with `?vie
 | `needs_login` | Hand the browser over (below), then rerun with `--space` |
 | `no_product` | Ask for a product handle |
 | `too_big` | Over about 12,000 characters. Shopify's Custom Liquid box fails above that with "Something went wrong", which doesn't mention size. Shorten and compress the CSS |
-| `editor_changed`, `template_not_created`, `error` | Open the `editor` link with ego lite, look, and report what you see. Don't retry blindly. `editor_changed` usually means the Shopify admin isn't in English: the installer reads its English button names, so ask the person to switch their admin language to English |
+| `editor_changed`, `template_not_created`, `error` | Open the `editor` link with ego lite, look, and report what you see. Don't retry blindly. `editor_changed` usually means the admin isn't in English (step 2): ask the person to switch it |
 
 Mention `notes` only if one starts with WARNING.
 
-`unknown_parts` lists every `lxrw-` tag the store's script doesn't know. Each one draws nothing and gives no error. It's a wrong name in the code or the docs, or a part that isn't shipped yet, and no store setting will fix it. Fix the name from the component pages, or take the part out and list it under "Left out". Put any wrong name from the docs in the report.
+`unknown_parts` lists every `lxrw-` tag the store's script doesn't know. It's a wrong name in the code or the docs, or a part that isn't shipped yet, and no store setting will fix it. Fix the name from the component pages, or take the part out and list it under "Left out". Put any wrong name from the docs in the report.
 
-**When a part shows nothing, find the cause before you say it.** Check in this order and name the one you confirmed: the part is unknown (`unknown_parts`), a store setting hides it (`hidden_by_settings` from `local_preview.py`, read from the store's own widget settings), or the product has no data for it. Never guess a setting is off. Ask before changing any store setting: it changes every widget on the store.
+**When a part shows nothing, find the cause before you say it.** Check in this order and name the one you confirmed: the part is unknown (`unknown_parts`), a store setting hides it (`hidden_by_settings` from `local_preview.py`), or the product has no data for it. Never guess a setting is off. Ask before changing any store setting: it changes every widget on the store.
 
 **Login hand-off:** run this with the `ego` path preflight printed (ego lite often isn't on the shell's search path), then tell the person "I opened the store admin in ego lite. Log in, then tell me when you're done."
 
@@ -180,7 +178,7 @@ await task.handOff();
 EOF
 ```
 
-Any ego lite space you open yourself to read an `editor` link ends with `await task.finish({ keep: [] })` once you're done. A space left open keeps the theme editor running and heats the computer.
+Any ego lite space you open yourself to read an `editor` link ends with `await task.finish({ keep: [] })` once you're done.
 
 Install the version the person approved on the local page, once. This is where the live parts get checked: the "be the first" message, load more past 50 reviews, and store settings that hide a part. If the screenshots show something broken, fix the code, check the fix on the local page, and install again under a new name. Never overwrite a page. Two store fix rounds at most, then show what you have and say what's still off.
 
@@ -212,7 +210,7 @@ A fix round here is new code for the same box: they replace the code in the Cust
 
 ### Check it on their own phone
 
-Your phone check runs at phone width on a computer. It can't catch what only shows on a real phone: iPhone Safari, touch, swipes. So before you call it done, the person checks the hidden page on their own phone, on both delivery paths:
+Before you call it done, the person checks the hidden page on their own phone, on both delivery paths:
 
 ```
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/phone_qr.py" --url <link or preview_url> --out /tmp/loox-widget-build/<name> [--has-password]

@@ -1,6 +1,6 @@
 # Recipe: list
 
-One review per row, photo on the right, also on phones. Tested on desktop and phone. Add the header, load more, store colors and the no-photo fix (known-limits.md), or empty photo columns stay.
+One review per row, photo on the right, also on phones. Add the header, load more, store colors and the no-photo fix (known-limits.md), or empty photo columns stay.
 
 ```html
 <loox-reviews-widget>

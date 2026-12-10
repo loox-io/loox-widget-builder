@@ -85,4 +85,3 @@ The click still opens the review form, and the button keeps its keyboard focus a
 
 - Put other HTML (an image, an SVG element, a second button) inside it.
 - Change what the click does.
-- Show it inside a review card. The card is one button.

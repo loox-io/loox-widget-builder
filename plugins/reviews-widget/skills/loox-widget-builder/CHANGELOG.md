@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.14.0
+
+- Your font: the widget uses the font you picked in Loox (Reviews Widget > Style > Font), or your store's font if you didn't pick one. The preview shows it too.
+- AI features: the widget can show smart filter chips, the AI summary and highlighted phrases. If one is off on your store, it tells you how to turn it on.
+- The new color settings in Loox carry into your widget.
+- The preview works again on password-protected stores.
+- Shorter instructions, so builds start faster.
+
 ## v1.13.0
 
 - Install steps for the Claude app (web and desktop).

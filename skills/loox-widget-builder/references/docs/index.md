@@ -68,6 +68,7 @@ Where: from the request (default: product page).
 | components/empty-state.md | `lxrw-empty-state`: "Be the first to write a review" |
 | components/review-reply.md | `lxrw-review-reply`: the store's reply on a card |
 | components/review-labels.md | The "Rewarded" and "Incentivized" labels |
+| components/ai-features.md | Paid AI features: smart filters, AI summary, highlights; what to say when they're off |
 | components/store-reviews-tab.md | `lxrw-store-reviews-tab`: product and store review tabs |
 | layouts/carousel.md | A sideways-scrolling row of cards with previous and next buttons |
 | outputs/liquid-section.md | Where the code goes: a section file or a Custom Liquid box, with the code for each |

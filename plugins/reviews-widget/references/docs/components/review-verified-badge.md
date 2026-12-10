@@ -1,6 +1,6 @@
 # lxrw-review-verified-badge
 
-The verified-purchase mark: a small check and, when the store shows it, the word "Verified". Loox shows it on every card next to the name, and every card example in these docs includes it.
+The verified-purchase mark: a small check and, when the store shows it, the word "Verified".
 
 Kind: display part. Goes inside: the card template, right after `lxrw-reviewer-name` in a row. Optional. Loox shows it next to the name on every card, and every example here includes it.
 

@@ -14,4 +14,4 @@ Check the first matching symptom, then the cause, before changing the layout.
 | "Every third card" styling does nothing | Each card sits in an `lxrw-review-card-provider` | Count on the provider: `lxrw-review-card-provider:nth-of-type(3n) lxrw-review-card` |
 | A style rule has no effect on the default widget | `::part()` aimed at the wrong element | Default widget: `lxrw-header-minimal-preset::part(…)` (or the compact or expanded preset) and `lxrw-review-card-grid-preset::part(…)` (style.md) |
 | Store reviews tabs do not show | The store has store reviews off in Loox | The tabs show only when store reviews are on (components/store-reviews-tab.md) |
-| Fonts look different than planned | A font named in the CSS is not loaded by the theme | Use the theme's font variables, for example `var(--font-body-family)` |
+| Font differs from Loox's widget | A `font-family` replaces the merchant's Loox font | Remove it (style.md) |

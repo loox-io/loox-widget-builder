@@ -38,5 +38,4 @@ Hidden by the setting, or a review without a usable date: shows nothing, takes n
 
 ## Can't do
 
-- Relative dates such as "3 days ago".
 - Follow the store's language. The format follows the shopper's browser.

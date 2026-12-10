@@ -35,7 +35,7 @@
 | Slots | Own content in a marked place, such as an icon | listed on the part's page when it has one |
 | Card template | Which parts a card shows, in what order and wrappers | `<template slot="review-card">` |
 
-Tokens work when set on an element inside the widget, such as a wrapper. Set on `<loox-reviews-widget>` itself, or on `body`, the store's own values win.
+Where tokens go: style.md.
 
 ## What a script can read
 

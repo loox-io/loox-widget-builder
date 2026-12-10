@@ -63,14 +63,12 @@ Start from the tree in concepts.md:
 </style>
 ```
 
-The cards sit in the container that holds the template (`.lxr-grid__cards` here). **When a request matches a recipe, start from the recipe's code** (recipes/spotlight-carousel.md for carousels, quotes or a premium look; recipes/photo-tiles.md for photo grids or text on photos). Look and motion: design-rules.md. Phones: phone.md.
+The cards sit in the container that holds the template (`.lxr-grid__cards` here). **When a request matches a recipe, start from its code** (index.md). Look and motion: design-rules.md. Phones: phone.md.
 
-- **Columns follow the widget's width.** The widget is a size container: use `@container`, not `@media`, for layout steps. A phone grid has 2 columns.
-- **The verified mark goes next to every name.**
 
 - **One wrapper for the tokens.** A single `div` directly inside `<loox-reviews-widget>` holds the header, the list and the extra parts, and carries every token. Tokens set inside the list do not reach the header.
 - **Class names.** Every class starts with one widget prefix such as `lxr-grid__`. Theme stylesheets already use names like `.card`, `.track` and `.nav`, so plain names change other parts of the store, and the theme changes the widget.
-- **Load more and empty state.** `<lxrw-load-more>` shows the next page of reviews; without it, shoppers see only the first page, which holds 20 reviews by default (`reviews-limit` takes 1 to 50; a value outside that range is ignored). `<lxrw-empty-state>` shows the message for a product with no reviews; without it, such a product shows an empty section.
+- **Load more and empty state.** `<lxrw-load-more>` shows the next page of reviews; without it, shoppers see only the first page (concepts.md, "Pages"). `<lxrw-empty-state>` shows the message for a product with no reviews; without it, such a product shows an empty section.
 - **Theme colors.** Theme color variables hold three numbers (`rgb(var(--color-foreground))`) or a full color: check which.
 - **Cards apart from the page.** The card background differs from the page background (a tint, a border or a shadow), or the cards disappear into the page.
 
