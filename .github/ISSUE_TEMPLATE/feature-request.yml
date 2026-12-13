@@ -1,0 +1,21 @@
+name: Request a layout or feature
+description: Something you want your reviews widget to do that the skill can't build yet.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What do you want shoppers to see?
+      description: Describe it in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A link to a store, or a screenshot of a widget you like.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for your store
+      description: Optional. What would change for you or your shoppers if you had it.

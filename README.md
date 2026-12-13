@@ -2,7 +2,7 @@
 
 **Imagine it. Build it. Make it work with Loox.**
 
-Build your Loox reviews widget with your AI assistant. Describe it in a sentence or show it a picture. Change the layout, the cards, the colors and the motion, while Loox handles the reviews, functionality, and everything behind the scenes.
+An open-source agent skill that builds a custom Loox product reviews widget for your Shopify store. It works with Claude, Claude Code, Codex, Cursor, Antigravity and other AI assistants that use agent skills. Describe it in a sentence or show it a picture. Change the layout, the cards, the colors and the motion, while Loox handles the reviews, functionality, and everything behind the scenes.
 
 [Install](#install) · [Quickstart](#quickstart) · [What you can change](#what-you-can-change) · [How the build goes](#how-the-build-goes) · [Loox widget docs](plugins/reviews-widget/references/docs/index.md)
 

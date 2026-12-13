@@ -1,0 +1,41 @@
+name: Widget didn't come out right
+description: The skill built something different from what you asked, got stuck, or showed an error.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: assistant
+    attributes:
+      label: Which AI assistant did you use?
+      options:
+        - Claude app (web or desktop)
+        - Claude Code
+        - Codex
+        - Cursor
+        - Antigravity
+        - Another assistant (say which below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: It's in the build report, or ask your assistant "which version of loox-widget-builder is installed?"
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask for?
+      description: Your own words. Add a screenshot or link of the widget you wanted if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What did you get instead?
+      description: A screenshot helps most. Paste any error message too.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Build report (optional)
+      description: The short report from the loox-widget-reports folder in your home folder. Remove anything you don't want to share. Never paste passwords or customer data.
